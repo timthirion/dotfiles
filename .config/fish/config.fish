@@ -5,7 +5,6 @@ set fish_greeting ""
 set -gx CLAUDE_CODE_DISABLE_TERMINAL_TITLE 1
 
 # Set a fun term title
-functions -q fish_title;
 function fish_title
   # Choose one
   #echo "ᕙ(⇀‸↼‶)ᕗ" # Flex
@@ -30,7 +29,6 @@ $HOME/.fzf/bin                  \
 $HOME/.pyenv/shims              \
 /opt/homebrew/bin               \
 /opt/homebrew/sbin              \
-/opt/homebrew/opt/node@20/bin   \
 /usr/local/bin                  \
 /usr/local/sbin                 \
 /bin                            \
@@ -65,11 +63,10 @@ alias e "emacs"
 alias f "fzf"
 alias g "git"
 alias grep "rg"
-alias hexdump "hexyl"
 alias l "eza -lF --group-directories-first"
 alias ll "eza -alF --group-directories-first"
 alias less "bat"
-alias m "make -j $CPUS_PLUS_ONE"
+alias m "make -j "(math (getconf _NPROCESSORS_ONLN) + 1)
 alias md "mkdir -p"
 alias n "ninja"
 alias uuid "uuidgen"
@@ -85,6 +82,7 @@ if not type -q bat; and type -q batcat
 end
 type -q lazygit; and alias lg lazygit
 type -q btop; and alias top btop
+type -q hexyl; and alias hexdump hexyl
 
 alias portal='sed -i "" "s|^[[:space:]]*\"@poly/cpp\":.*|    \"@poly/cpp\": \"portal:../polycpp\",|" ~/polycam/polycam/package.json'
 
@@ -93,9 +91,6 @@ bind \cd delete-char
 
 # Use starship for prompt config
 starship init fish | source
-
-# opam configuration
-source $HOME/.opam/opam-init/init.fish > /dev/null 2> /dev/null; or true
 
 # Symlink platform and machine-specific Ghostty configs
 if status is-interactive
@@ -145,7 +140,8 @@ if [ -f "$HOME/polycam/google-cloud-sdk/path.fish.inc" ]; . "$HOME/polycam/googl
 # Start a new tmux session in every new interactive shell.
 # Skipped inside tmux, in editor terminals (VS Code, Emacs), and in shells that
 # Claude Code spawns. Set NO_TMUX=1 to get a plain shell for one launch.
-# Calls the `tmux` function, not the binary, so the version bridge still applies.
+# Calls the `tmux` function, not the binary, so the version bridge in
+# functions/tmux.fish still applies.
 # Not exec'd: detaching or exiting tmux drops back to this shell.
 if status is-interactive
   and not set -q TMUX

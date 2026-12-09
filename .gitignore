@@ -25,6 +25,8 @@
 .config/monitors.xml
 .config/pulse
 .config/PureRef
+.config/QCAD
+.config/polycam
 .config/systemd
 .config/tfenv
 .config/user-dirs.dirs

@@ -32,7 +32,7 @@
 	lne = log --graph --pretty=format:'%C(yellow)%h -%C(yellow)%d%Creset %Cblue%cn%Creset <%Cred%ce%Creset> %s %Cgreen(%cr)%Creset'
 	gud = "!echo YOU DIED"
 	bless = blame
-	prune = fetch --prune
+	fp = fetch --prune
 	shorty = status --short --branch
 	stache = stash
 	undo = reset --soft HEAD^
