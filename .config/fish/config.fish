@@ -141,3 +141,18 @@ end
 
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f "$HOME/polycam/google-cloud-sdk/path.fish.inc" ]; . "$HOME/polycam/google-cloud-sdk/path.fish.inc"; end
+
+# Start a new tmux session in every new interactive shell.
+# Skipped inside tmux, in editor terminals (VS Code, Emacs), and in shells that
+# Claude Code spawns. Set NO_TMUX=1 to get a plain shell for one launch.
+# Calls the `tmux` function, not the binary, so the version bridge still applies.
+# Not exec'd: detaching or exiting tmux drops back to this shell.
+if status is-interactive
+  and not set -q TMUX
+  and not set -q NO_TMUX
+  and not set -q CLAUDECODE
+  and not set -q INSIDE_EMACS
+  and test "$TERM_PROGRAM" != vscode
+  and type -q tmux
+  tmux new-session
+end
